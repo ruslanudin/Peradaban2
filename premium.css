@@ -612,17 +612,6 @@ button:focus-visible {
     letter-spacing: -0.02em;
 }
 
-/* Bismillah di hero */
-.hero-bismillah {
-    font-family: var(--font-arabic);
-    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-    line-height: 1.6;
-    color: var(--gold-light);
-    margin: 0 auto 1rem;
-    opacity: 0.95;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
-}
-
 /* Pola geometri halus di hero */
 .carousel-slide .slide-overlay::after {
     content: "";
