@@ -1134,3 +1134,123 @@ p.pp-counter-label {
 @media (min-width: 769px) {
     .pp-facility-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
 }
+
+/* ---------- Halaman Prestasi: ringkasan & pilar pembinaan ---------- */
+[id="santrivision"], [id="tahfizh"], [id="baznas"] { scroll-margin-top: 110px; }
+
+.pm-ach-summary {
+    list-style: none;
+    margin: 0 auto 2.5rem;
+    padding: 0;
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.pm-ach-summary a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 1.35rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    background: #fff;
+    border: var(--pm-border);
+    border-radius: 20px;
+    box-shadow: var(--pm-shadow);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pm-ach-summary a::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--pm-gold-grad);
+}
+
+.pm-ach-summary a:hover,
+.pm-ach-summary a:focus-visible {
+    transform: translateY(-3px);
+}
+
+.pm-ach-num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.15;
+    color: var(--navy);
+}
+
+.pm-ach-label {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--dark-gray);
+}
+
+.pm-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.pm-pillar {
+    padding: 1.75rem 1.35rem;
+    text-align: center;
+    background: #fff;
+    border: var(--pm-border);
+    border-radius: 22px;
+    box-shadow: var(--pm-shadow);
+}
+
+.pm-pillar-icon {
+    width: 58px;
+    height: 66px;
+    margin: 0 auto 1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 29px 29px 12px 12px;
+    background: linear-gradient(160deg, #10306b, #0b2350);
+    color: #e3c06a;
+    font-size: 1.35rem;
+    box-shadow: 0 12px 24px -12px rgba(11, 35, 80, 0.55);
+}
+
+.pm-pillar-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 0.5rem;
+}
+
+.pm-pillar-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--dark-gray);
+    margin: 0;
+}
+
+@media (max-width: 992px) {
+    .pm-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .pm-ach-summary { grid-template-columns: 1fr; gap: 0.75rem; }
+    .pm-ach-summary a {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        gap: 1rem;
+        padding: 1rem 1.15rem;
+    }
+    .pm-ach-num { min-width: 6.5rem; font-size: 1.45rem; }
+    .pm-ach-label br { display: none; }
+    .pm-pillars { grid-template-columns: 1fr; }
+    .pm-featured-achievement,
+    .pm-scholarship { margin-bottom: 1.5rem; }
+}
