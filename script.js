@@ -88,7 +88,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function updateAnchorNavHeight() {
-        const height = anchorNav ? anchorNav.offsetHeight : 0;
+        const isSticky = anchorNav && getComputedStyle(anchorNav).position === 'sticky';
+        const height = isSticky ? anchorNav.offsetHeight : 0;
         document.documentElement.style.setProperty('--anchor-nav-height', height + 'px');
     }
 
@@ -309,7 +310,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 e.preventDefault();
                 const headerH = headerEl ? headerEl.offsetHeight : 0;
-                const anchorH = anchorNav ? anchorNav.offsetHeight : 0;
+                const anchorH = anchorNav && getComputedStyle(anchorNav).position === 'sticky' ? anchorNav.offsetHeight : 0;
                 const isHeaderTransparent = headerEl && headerEl.classList.contains('header-transparent');
                 const offset = (isHeaderTransparent ? 0 : headerH) + anchorH + 16;
                 const targetTop = target.getBoundingClientRect().top + window.pageYOffset - offset;
