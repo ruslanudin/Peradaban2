@@ -908,12 +908,15 @@ document.addEventListener('DOMContentLoaded', function() {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const element = entry.target;
-                    const rawTarget = element.getAttribute('data-target') || element.textContent;
-                    const target = parseInt(toLatinDigits(rawTarget).replace(/[^\d]/g, ''), 10);
+                    // Angka di awal + teks akhiran (mis. "60%+", "3 Juz", "100+").
+                    // Teks lain (mis. rentang "3-15") dibiarkan apa adanya.
+                    const text = toLatinDigits(element.textContent.trim());
+                    const dataTarget = element.getAttribute('data-target');
+                    const match = text.match(/^(\d+)(\D*)$/);
+                    if (!dataTarget && !match) return;
+                    const target = parseInt(dataTarget ? toLatinDigits(dataTarget) : match[1], 10);
                     if (Number.isNaN(target)) return;
-                    const suffix = element.getAttribute('data-suffix') ||
-                        (element.textContent.includes('%') || element.textContent.includes('٪') ? '%' :
-                        (element.textContent.includes('+') ? '+' : ''));
+                    const suffix = element.getAttribute('data-suffix') ?? (match ? match[2] : '');
                     
                     if (!element.classList.contains('animated')) {
                         element.classList.add('animated');
