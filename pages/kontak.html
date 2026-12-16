@@ -592,14 +592,22 @@
                     
                     // Kirim lewat WhatsApp: buka chat ke nomor pesantren dengan pesan terisi
                     const waText = [
-                        "Assalamu'alaikum, Pesantren Peradaban.",
+                        "Assalamu'alaikum warahmatullahi wabarakatuh.",
                         '',
-                        'Nama: ' + data.name,
+                        'Yth. Admin Pesantren Peradaban,',
+                        '',
+                        'Perkenalkan, saya ' + data.name + '. Melalui pesan ini saya bermaksud menyampaikan hal terkait *' + data.subject + '*:',
+                        '',
+                        data.message,
+                        '',
+                        'Data kontak saya:',
                         'No. HP: ' + data.phone,
                         'Email: ' + data.email,
-                        'Subjek: ' + data.subject,
                         '',
-                        data.message
+                        'Atas perhatian dan bantuannya, saya ucapkan terima kasih.',
+                        "Wassalamu'alaikum warahmatullahi wabarakatuh.",
+                        '',
+                        '(Dikirim melalui formulir kontak website pesantrenperadaban.my.id)'
                     ].join('\n');
                     const waUrl = 'https://wa.me/6285210738001?text=' + encodeURIComponent(waText);
                     const waWindow = window.open(waUrl, '_blank');

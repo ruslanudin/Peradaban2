@@ -26,6 +26,43 @@ document.addEventListener('DOMContentLoaded', function() {
         document.body.appendChild(link);
     }
     
+    // Pesan pembuka WhatsApp yang resmi untuk semua tautan wa.me.
+    // Topik menyesuaikan halaman; bisa ditimpa per tautan dengan data-wa-topic="...".
+    const WA_TOPICS = {
+        'pp-page-smp': 'program SMP Pesantren',
+        'pp-page-sma-boarding': 'program SMA Boarding',
+        'pp-page-fasilitas': 'fasilitas Pesantren Peradaban',
+        'pp-page-kegiatan': 'kegiatan santri Pesantren Peradaban',
+        'pp-page-alumni': 'program dan alumni Pesantren Peradaban',
+        'pp-page-prestasi': 'program pembinaan prestasi santri'
+    };
+
+    function waGreeting(topic) {
+        return [
+            "Assalamu'alaikum warahmatullahi wabarakatuh.",
+            '',
+            'Yth. Admin Pesantren Peradaban,',
+            '',
+            'Perkenalkan, saya [Nama Lengkap]. Saya bermaksud memperoleh informasi lebih lanjut mengenai ' + topic + '.',
+            '',
+            'Atas perhatian dan bantuannya, saya ucapkan terima kasih.',
+            "Wassalamu'alaikum warahmatullahi wabarakatuh.",
+            '',
+            '(Pesan dari website pesantrenperadaban.my.id)'
+        ].join('\n');
+    }
+
+    function applyWhatsappGreeting() {
+        const pageClass = Object.keys(WA_TOPICS).find(c => document.body.classList.contains(c));
+        const pageTopic = pageClass ? WA_TOPICS[pageClass] :
+            (document.body.className === '' ? 'Pesantren Peradaban dan Penerimaan Santri Baru tahun ajaran 2027/2028' : 'Pesantren Peradaban');
+        document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+            if (link.href.includes('text=')) return;
+            const topic = link.dataset.waTopic || pageTopic;
+            link.href = link.href.split('?')[0] + '?text=' + encodeURIComponent(waGreeting(topic));
+        });
+    }
+
     // Create mobile navigation overlay
     let navOverlay = document.querySelector('.nav-overlay');
     if (!navOverlay && navMenu) {
@@ -296,6 +333,7 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('scroll', debounce(updateHeaderVisibility, 20), { passive: true });
     window.addEventListener('resize', debounce(updateAnchorNavHeight, 100), { passive: true });
     ensureWhatsappFloat();
+    applyWhatsappGreeting();
     setActiveNavLink();
 
     function setActiveNavLink() {
