@@ -1129,3 +1129,8 @@ p.pp-counter-label {
 
 /* Subjudul peta kontak berada di atas latar navy */
 .pp-map-subtitle { color: rgba(255, 255, 255, 0.82) !important; }
+
+/* Grid fasilitas: 4 kartu per baris, lebar dibatasi agar foto tetap tajam */
+@media (min-width: 769px) {
+    .pp-facility-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+}
