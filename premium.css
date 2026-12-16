@@ -30,6 +30,12 @@
     --pm-shadow-hover: 0 2px 4px rgba(11, 35, 80, 0.05), 0 28px 56px -20px rgba(11, 35, 80, 0.26);
     --pm-gold-grad: linear-gradient(135deg, #e2c172 0%, #c9a03d 50%, #a9822a 100%);
     --pm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+
+    /* Ornamen bintang delapan (rub el hizb) & pola geometri islami */
+    --pm-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 18'%3E%3Cg fill='%23c9a03d'%3E%3Crect x='59.5' y='2.5' width='13' height='13'/%3E%3Crect x='59.5' y='2.5' width='13' height='13' transform='rotate(45 66 9)'/%3E%3Ccircle cx='8' cy='9' r='1.6'/%3E%3Ccircle cx='124' cy='9' r='1.6'/%3E%3C/g%3E%3Ccircle cx='66' cy='9' r='2.6' fill='none' stroke='%23fff' stroke-width='1.2'/%3E%3Cpath d='M13 9H52M80 9H119' stroke='%23c9a03d' stroke-width='1'/%3E%3C/svg%3E");
+    --pm-pattern-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a03d' stroke-width='1'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3Cpath d='M0 0L22 22M80 0L58 22M0 80L22 58M80 80L58 58M40 0V14.5M40 80V65.5M0 40H14.5M80 40H65.5'/%3E%3C/g%3E%3C/svg%3E");
+    --pm-pattern-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3Cpath d='M0 0L22 22M80 0L58 22M0 80L22 58M80 80L58 58M40 0V14.5M40 80V65.5M0 40H14.5M80 40H65.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 body {
@@ -72,16 +78,19 @@ body {
 }
 
 /* Ornamen kecil di bawah judul section */
-.section-header .section-title::after {
+.section-header .section-title::after,
+.section-title.text-center::after,
+.pp-section-title.text-center::after,
+.pp-page-psb .pp-section-title::after {
     content: "";
     display: block;
-    width: 84px;
-    height: 10px;
+    position: static;
+    transform: none;
+    border-radius: 0;
+    width: 132px;
+    height: 18px;
     margin: 1.1rem auto 0;
-    background:
-        linear-gradient(90deg, transparent, var(--gold)) left center / 34px 1px no-repeat,
-        linear-gradient(270deg, transparent, var(--gold)) right center / 34px 1px no-repeat,
-        radial-gradient(circle, var(--gold) 0 2.5px, transparent 3px) center / 10px 10px no-repeat;
+    background: var(--pm-ornament) center / contain no-repeat;
 }
 
 .section-header {
@@ -526,13 +535,10 @@ button:focus-visible {
     content: "";
     position: absolute;
     inset: 0;
-    background-image:
-        linear-gradient(45deg, rgba(226, 193, 114, 0.05) 25%, transparent 25%, transparent 75%, rgba(226, 193, 114, 0.05) 75%),
-        linear-gradient(45deg, rgba(226, 193, 114, 0.05) 25%, transparent 25%, transparent 75%, rgba(226, 193, 114, 0.05) 75%);
-    background-size: 44px 44px;
-    background-position: 0 0, 22px 22px;
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 10%, transparent 75%);
-    mask-image: radial-gradient(ellipse at center, #000 10%, transparent 75%);
+    background: var(--pm-pattern-gold) center / 80px 80px repeat;
+    opacity: 0.12;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 15%, transparent 78%);
+    mask-image: radial-gradient(ellipse at center, #000 15%, transparent 78%);
     pointer-events: none;
 }
 
@@ -591,6 +597,186 @@ button:focus-visible {
     clip: rect(0, 0, 0, 0) !important;
     white-space: nowrap !important;
     border: 0 !important;
+}
+
+/* =====================================================================
+   SENTUHAN ISLAMI
+   ===================================================================== */
+
+/* Judul tengah di halaman dalam: ornamen menggantikan garis bawah */
+.pp-section-title.text-center {
+    border-bottom: none;
+    padding-bottom: 0;
+    font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* Bismillah di hero */
+.hero-bismillah {
+    font-family: var(--font-arabic);
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    line-height: 1.6;
+    color: var(--gold-light);
+    margin: 0 auto 1rem;
+    opacity: 0.95;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Pola geometri halus di hero */
+.carousel-slide .slide-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--pm-pattern-white) center / 96px 96px repeat;
+    opacity: 0.05;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 45%, transparent 60%, #000 100%);
+    mask-image: linear-gradient(90deg, #000 0%, transparent 45%, transparent 60%, #000 100%);
+    pointer-events: none;
+}
+
+/* Pola sangat tipis di section berlatar ivory */
+#visi-misi,
+#testimoni,
+#alur-pendaftaran,
+.pp-section-light {
+    position: relative;
+    isolation: isolate;
+}
+
+#visi-misi::before,
+#testimoni::before,
+#alur-pendaftaran::before,
+.pp-section-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--pm-pattern-gold) center / 80px 80px repeat;
+    opacity: 0.07;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 0%, transparent 75%);
+    pointer-events: none;
+}
+
+/* Bingkai foto pengelola berbentuk lengkung mihrab */
+.pp-team-avatar {
+    width: 148px;
+    height: 176px;
+    border-radius: 999px 999px 18px 18px;
+    border: 3px solid var(--gold);
+    padding: 5px;
+    background: #fff;
+    box-shadow: 0 18px 34px -18px rgba(11, 35, 80, 0.45);
+}
+
+.pp-team-avatar img {
+    border-radius: 999px 999px 13px 13px;
+}
+
+/* Ikon lencana berbentuk lengkung mihrab */
+.achievement-icon,
+.program-icon {
+    border-radius: 999px 999px 16px 16px;
+    height: 74px;
+}
+
+/* Foto fasilitas: sudut atas sedikit melengkung */
+.facility-image {
+    border-radius: var(--pm-radius) var(--pm-radius) 0 0;
+}
+
+/* Garis emas tipis di bawah header */
+.header:not(.header-transparent)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 160, 61, 0.55), transparent);
+}
+
+/* Pita ayat Al-Qur'an */
+.ayat-band {
+    position: relative;
+    overflow: hidden;
+    padding: 4.5rem 0;
+    text-align: center;
+    background: #fff;
+    border-top: 1px solid rgba(201, 160, 61, 0.25);
+}
+
+.ayat-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--pm-pattern-gold) center / 80px 80px repeat;
+    opacity: 0.09;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
+    mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.ayat-band .container {
+    position: relative;
+    max-width: 860px;
+}
+
+.ayat-band .container::before {
+    content: "";
+    display: block;
+    width: 132px;
+    height: 18px;
+    margin: 0 auto 1.75rem;
+    background: var(--pm-ornament) center / contain no-repeat;
+}
+
+.ayat-arabic {
+    font-family: var(--font-arabic);
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    line-height: 1.9;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+}
+
+.ayat-translation {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.7;
+    color: var(--text);
+    max-width: 680px;
+    margin: 0 auto 1rem;
+}
+
+.ayat-source {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+}
+
+/* Pola di footer */
+.footer {
+    position: relative;
+    isolation: isolate;
+}
+
+.footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--pm-pattern-white) center / 96px 96px repeat;
+    opacity: 0.025;
+    pointer-events: none;
+}
+
+/* Teks Arab di bagian lain memakai Amiri */
+[lang="ar"] {
+    font-family: var(--font-arabic);
 }
 
 /* ---------- Kurangi gerak bila diminta pengguna ---------- */
