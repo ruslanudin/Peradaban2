@@ -1254,3 +1254,98 @@ p.pp-counter-label {
     .pm-featured-achievement,
     .pm-scholarship { margin-bottom: 1.5rem; }
 }
+
+/* ---------- Halaman Pengajar ---------- */
+.pm-teacher-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; margin-left: auto; margin-right: auto; }
+
+.pm-teacher-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.pm-teacher {
+    padding: 1.75rem 1.25rem 1.5rem;
+    text-align: center;
+    background: #fff;
+    border: var(--pm-border);
+    border-radius: 24px;
+    box-shadow: var(--pm-shadow);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+}
+
+.pm-teacher::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--pm-gold-grad);
+}
+
+.pm-teacher:hover { transform: translateY(-4px); }
+
+.pm-teacher-photo {
+    display: block;
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 2px #c9a03d, 0 14px 28px -14px rgba(11, 35, 80, 0.5);
+}
+
+.pm-teacher-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--navy);
+    margin: 0 0 0.75rem;
+}
+
+.pm-teacher-subjects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.pm-teacher-subjects li {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5c4a1a;
+    background: #f6efdc;
+    border: 1px solid rgba(201, 160, 61, 0.35);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+}
+
+.pm-pillars-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 980px; margin: 0 auto; }
+
+@media (max-width: 992px) {
+    .pm-teacher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pm-pillars-3 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .pm-teacher-grid { gap: 0.85rem; }
+    .pm-teacher { padding: 1.25rem 0.75rem 1rem; border-radius: 18px; }
+    .pm-teacher-photo { width: 96px; height: 96px; }
+    .pm-teacher-name { font-size: 0.92rem; }
+    .pm-teacher-subjects li { font-size: 0.72rem; padding: 0.15rem 0.5rem; }
+    .pm-teacher-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+}
+
+.pp-teacher-stats .pp-stat-label { color: rgba(255, 255, 255, 0.82) !important; }
+
+@media (max-width: 600px) {
+    .pp-teacher-stats .pp-stat-label { font-size: 0.78rem; line-height: 1.35; }
+    .pp-teacher-stats-title { font-size: 1.6rem; }
+}
