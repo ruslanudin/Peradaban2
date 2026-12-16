@@ -1353,13 +1353,249 @@ p.pp-counter-label {
 .pp-sidebar-note { margin-top: 1rem; font-size: 0.88rem; color: var(--dark-gray); }
 .pp-sidebar-note a { color: var(--gold-text); font-weight: 700; }
 
-/* Navigasi cepat beranda: tidak menempel agar tidak menghalangi bacaan */
+/* ---------- Navigasi cepat beranda: smart sticky ----------
+   Menempel di bawah menu, tetapi bersembunyi saat menggulir ke bawah (membaca)
+   dan muncul lagi saat menggulir ke atas. Tab bagian yang sedang dibaca menyala. */
 .anchor-nav-section {
-    position: relative;
-    top: auto;
-    background: var(--ivory, #fbf8f1);
+    position: sticky;
+    top: var(--header-height, 80px);
+    padding: 0.55rem 0;
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    border-bottom: 1px solid rgba(11, 35, 80, 0.07);
     box-shadow: none;
-    border-bottom: 1px solid rgba(201, 160, 61, 0.18);
+    transition: transform 0.35s var(--pm-ease), box-shadow 0.35s ease, opacity 0.25s ease;
+    will-change: transform;
 }
+
+.anchor-nav-section.is-stuck { box-shadow: 0 10px 24px -18px rgba(11, 35, 80, 0.45); }
+
+.anchor-nav-section.is-hidden {
+    transform: translateY(calc(-100% - var(--header-height, 80px)));
+    opacity: 0;
+    pointer-events: none;
+}
+
+.anchor-nav { gap: 0.4rem; }
+
+.anchor-nav a {
+    padding: 0.42rem 0.95rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--navy);
+}
+
+.anchor-nav a:hover {
+    transform: none;
+    box-shadow: none;
+    background: #f6efdc;
+    border-color: rgba(201, 160, 61, 0.35);
+    color: var(--navy);
+}
+
+.anchor-nav a.is-active,
+.anchor-nav a.is-active:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #f3d98f;
+}
+
+@media (max-width: 768px) {
+    .anchor-nav-section {
+        top: var(--header-height, 64px);
+        padding: 0.45rem 0;
+        background: rgba(255, 255, 255, 0.97);
+        box-shadow: none;
+    }
+    .anchor-nav { padding: 0 1rem; scroll-snap-type: none; scrollbar-width: none; }
+    .anchor-nav::-webkit-scrollbar { display: none; }
+    .anchor-nav a { box-shadow: none; border-color: rgba(11, 35, 80, 0.1); }
+}
+
+/* ---------- Beranda: Suasana Pesantren (mosaik foto) ---------- */
+.pm-moments { background: #fff; }
+
+.pm-moments-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 230px;
+    gap: 1rem;
+}
+
+.pm-moment {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 22px;
+    box-shadow: var(--pm-shadow);
+    background: #e9e4d8;
+}
+
+.pm-moment-a { grid-column: span 2; grid-row: span 2; }
+
+.pm-moment img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.9s var(--pm-ease, ease);
+}
+
+.pm-moment:hover img { transform: scale(1.05); }
+
+.pm-moment::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0 0;
+    background: linear-gradient(180deg, rgba(7, 26, 61, 0) 0%, rgba(7, 26, 61, 0.78) 100%);
+    pointer-events: none;
+}
+
+.pm-moment figcaption {
+    position: absolute;
+    left: 1.1rem;
+    bottom: 0.95rem;
+    z-index: 1;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pm-moment figcaption::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: #e3c06a;
+    border-radius: 2px;
+}
+
+.pm-moment-a figcaption { font-size: 1.15rem; }
+
+.pm-moments-cta { margin-top: 2.25rem; }
+
+@media (max-width: 768px) {
+    .pm-moments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 0.65rem; }
+    .pm-moment { border-radius: 16px; }
+    .pm-moment figcaption { font-size: 0.85rem; left: 0.8rem; bottom: 0.7rem; }
+    .pm-moment-a figcaption { font-size: 1rem; }
+}
+
+/* ---------- Beranda: Prestasi ringkas (3 kartu) ---------- */
+.pm-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.pm-highlight {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    background: #fff;
+    border: var(--pm-border);
+    border-radius: 24px;
+    box-shadow: var(--pm-shadow);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.45s var(--pm-ease, ease), box-shadow 0.45s var(--pm-ease, ease);
+}
+
+.pm-highlight::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--pm-gold-grad);
+    z-index: 1;
+}
+
+.pm-highlight:hover,
+.pm-highlight:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: var(--pm-shadow-hover);
+}
+
+.pm-highlight-media {
+    display: block;
+    aspect-ratio: 1 / 1;
+    padding: 1rem;
+    background: linear-gradient(160deg, #faf7f0, #f1e9d6);
+}
+
+.pm-highlight-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 14px;
+    filter: drop-shadow(0 14px 22px rgba(11, 35, 80, 0.18));
+}
+
+.pm-highlight-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 1.35rem 1.4rem 1.6rem;
+}
+
+.pm-highlight-meta {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-text);
+    margin-top: 0.35rem;
+}
+
+.pm-highlight-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    color: var(--navy);
+}
+
+.pm-highlight-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--dark-gray);
+}
+
+@media (max-width: 992px) {
+    .pm-highlights { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    .pm-highlight { flex-direction: row; }
+    .pm-highlight-media { width: 42%; flex: 0 0 42%; aspect-ratio: auto; padding: 0.75rem; }
+    .pm-highlight-body { padding: 1rem 1rem 1.1rem; }
+    .pm-highlight-title { font-size: 1.1rem; }
+    .pm-highlight-desc { font-size: 0.84rem; }
+}
+
+/* ---------- Beranda: Mitra (logo lebih besar) ---------- */
+#mitra .partner-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#mitra .partner-logo { min-height: 140px; padding: 1.5rem; }
+#mitra .partner-logo img { max-height: 84px; filter: grayscale(1) opacity(0.75); }
+#mitra .partner-logo img.partner-logo-large { max-height: 96px; }
+#mitra .partner-logo:hover img { filter: none; }
+
+@media (max-width: 768px) {
+    #mitra .partner-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    #mitra .partner-logo { min-height: 110px; padding: 1rem; }
+    #mitra .partner-logo img { max-height: 64px; }
+}
+
+@media (max-width: 600px) {
+    .pm-highlight { flex-direction: column; }
+    .pm-highlight-media { width: auto; flex: none; aspect-ratio: 16 / 11; padding: 0.85rem; }
+    .pm-highlight-body { padding: 1rem 1.15rem 1.25rem; }
+    .pm-highlight-title { font-size: 1.2rem; }
+}
+#mitra .partner-logo img { filter: grayscale(1) opacity(0.85); }

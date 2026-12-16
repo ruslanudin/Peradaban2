@@ -310,15 +310,87 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 e.preventDefault();
                 const headerH = headerEl ? headerEl.offsetHeight : 0;
-                const anchorH = anchorNav && getComputedStyle(anchorNav).position === 'sticky' ? anchorNav.offsetHeight : 0;
+                const anchorH = anchorNav ? anchorNav.offsetHeight : 0;
                 const isHeaderTransparent = headerEl && headerEl.classList.contains('header-transparent');
-                const offset = (isHeaderTransparent ? 0 : headerH) + anchorH + 16;
-                const targetTop = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                // Berhenti tepat di judul bagian, bukan di tepi atas bagian yang berjarak lebar
+                const focusEl = target.querySelector('.section-header, .section-title, h2') || target;
+                const goingDown = focusEl.getBoundingClientRect().top > 0;
+                // Saat menggulir ke bawah, menu & tab bersembunyi sehingga cukup jarak kecil
+                const offset = goingDown ? 56 : (isHeaderTransparent ? 0 : headerH) + anchorH + 16;
+                const targetTop = focusEl.getBoundingClientRect().top + window.pageYOffset - offset;
 
                 window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
                 history.replaceState(null, '', href);
+                setTimeout(() => {
+                    target.setAttribute('tabindex', '-1');
+                    target.focus({ preventScroll: true });
+                }, 700);
             });
         });
+    }
+
+    // Navigasi cepat: sembunyi saat membaca (gulir ke bawah), muncul saat gulir ke atas,
+    // dan menandai tab bagian yang sedang dibaca.
+    function setupSmartAnchorNav() {
+        if (!anchorNav) return;
+        const nav = anchorNav.querySelector('.anchor-nav');
+        const links = Array.from(anchorNav.querySelectorAll('a[href^="#"]'));
+        const sentinel = document.createElement('div');
+        sentinel.setAttribute('aria-hidden', 'true');
+        anchorNav.parentNode.insertBefore(sentinel, anchorNav);
+
+        let lastY = window.scrollY;
+        function onScroll() {
+            const y = window.scrollY;
+            const headerH = headerEl ? headerEl.offsetHeight : 0;
+            const stuck = sentinel.getBoundingClientRect().top < headerH;
+            const down = y > lastY + 2;
+            const up = y < lastY - 2;
+            anchorNav.classList.toggle('is-stuck', stuck);
+            if (!stuck) {
+                anchorNav.classList.remove('is-hidden');
+            } else if (down) {
+                anchorNav.classList.add('is-hidden');
+            } else if (up) {
+                anchorNav.classList.remove('is-hidden');
+            }
+            lastY = y;
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        const sections = links
+            .map(link => document.querySelector(link.getAttribute('href')))
+            .filter(Boolean);
+        if (!sections.length || !('IntersectionObserver' in window)) return;
+
+        function setActive(id) {
+            links.forEach(link => {
+                const active = link.getAttribute('href') === '#' + id;
+                link.classList.toggle('is-active', active);
+                if (active) {
+                    link.setAttribute('aria-current', 'true');
+                    if (nav && nav.scrollWidth > nav.clientWidth) {
+                        const left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+                        nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+                    }
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        const visible = new Map();
+        const spy = new IntersectionObserver(entries => {
+            entries.forEach(entry => visible.set(entry.target.id, entry.isIntersecting));
+            const current = sections.find(sec => visible.get(sec.id));
+            if (current) {
+                setActive(current.id);
+            } else if (window.scrollY < sections[0].offsetTop) {
+                setActive('');
+            }
+        }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
+        sections.forEach(sec => spy.observe(sec));
     }
 
     // Initialize navigation
@@ -326,6 +398,7 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('resize', debounce(updateHeaderOffsets, 150));
     setupMobileNavigation();
     setupAnchorNavLinks();
+    setupSmartAnchorNav();
     updateHeaderTransparency();
     updateHeaderVisibility();
     updateAnchorNavHeight();
@@ -659,6 +732,9 @@ document.addEventListener('DOMContentLoaded', function() {
         anchor.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
             
+            // Tab navigasi cepat punya penangan sendiri (setupAnchorNavLinks)
+            if (this.closest('.anchor-nav')) return;
+
             // Skip if it's just "#" or external link
             if (href === '#' || href.startsWith('http')) return;
             
