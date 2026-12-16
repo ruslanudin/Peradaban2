@@ -1599,3 +1599,8 @@ p.pp-counter-label {
     .pm-highlight-title { font-size: 1.2rem; }
 }
 #mitra .partner-logo img { filter: grayscale(1) opacity(0.85); }
+
+/* Fasilitas asrama: item ganjil terakhir dibuat penuh agar grid seimbang */
+.pp-dormitory-grid > .pp-dorm-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
