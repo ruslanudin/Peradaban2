@@ -264,13 +264,13 @@
                         </div>
                         
                         <button type="submit" class="pp-form-submit">
-                            <i class="fas fa-paper-plane"></i> Kirim Pesan
+                            <i class="fab fa-whatsapp"></i> Kirim via WhatsApp
                         </button>
                     </form>
                     
                     <div class="pp-form-success" id="contactSuccess">
                         <div class="pp-form-success-box">
-                            <i class="fas fa-check-circle"></i> Pesan Anda berhasil dikirim! Kami akan membalas dalam 1x24 jam.
+                            <i class="fab fa-whatsapp"></i> WhatsApp sedang dibuka dengan pesan Anda. Tekan tombol <strong>Kirim</strong> di WhatsApp agar pesan sampai ke kami.
                         </div>
                     </div>
                 </div>
@@ -409,10 +409,10 @@
         <div class="container">
             <div class="cta-content">
                 <h2 class="cta-title">Masih Ada Pertanyaan? <span>Hubungi Kami Sekarang</span></h2>
-                <p class="cta-description">Tim customer service kami siap membantu Anda melalui berbagai channel komunikasi.</p>
+                <p class="cta-description">Kami siap membantu Anda melalui telepon maupun WhatsApp.</p>
                 <div class="cta-buttons">
-                    <a href="https://psb.pesantrenperadaban.my.id/" class="btn btn-primary"><i class="fas fa-phone"></i> Telepon Sekarang</a>
-                    <a href="https://psb.pesantrenperadaban.my.id/" class="btn btn-secondary"><i class="fab fa-whatsapp"></i> Chat WhatsApp</a>
+                    <a href="tel:+6285210738001" class="btn btn-primary"><i class="fas fa-phone"></i> Telepon Sekarang</a>
+                    <a href="https://wa.me/6285210738001" target="_blank" rel="noopener" class="btn btn-secondary"><i class="fab fa-whatsapp"></i> Chat WhatsApp</a>
                 </div>
             </div>
         </div>
@@ -489,13 +489,6 @@
                         <a href="https://www.facebook.com/pesantrenperadaban.id" target="_blank" rel="noopener" aria-label="Facebook Pesantren Peradaban"><i class="fab fa-facebook-f"></i></a>
                         <a href="https://www.youtube.com/@smapesantrenperadaban" target="_blank" rel="noopener" aria-label="YouTube Pesantren Peradaban"><i class="fab fa-youtube"></i></a>
                         <a href="https://www.tiktok.com/@pesantrenperadaban?_r=1&amp;_t=ZS-9B6qXPJmtks" target="_blank" rel="noopener" aria-label="TikTok Pesantren Peradaban"><i class="fab fa-tiktok"></i></a>
-                    </div>
-                    <div class="footer-newsletter">
-                        <h4>Berlangganan Newsletter</h4>
-                        <div class="footer-newsletter-form">
-                            <input type="email" placeholder="Email Anda" aria-label="Email newsletter">
-                            <button type="button"><i class="fas fa-paper-plane"></i> Daftar</button>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -590,29 +583,39 @@
                         phoneField.style.borderColor = '';
                     }
                     
-                    // Show success message
+                    // Kirim lewat WhatsApp: buka chat ke nomor pesantren dengan pesan terisi
+                    const waText = [
+                        "Assalamu'alaikum warahmatullahi wabarakatuh.",
+                        '',
+                        'Yth. Admin Pesantren Peradaban,',
+                        '',
+                        'Perkenalkan, saya ' + data.name + '. Melalui pesan ini saya bermaksud menyampaikan hal terkait *' + data.subject + '*:',
+                        '',
+                        data.message,
+                        '',
+                        'Data kontak saya:',
+                        'No. HP: ' + data.phone,
+                        'Email: ' + data.email,
+                        '',
+                        'Atas perhatian dan bantuannya, saya ucapkan terima kasih.',
+                        "Wassalamu'alaikum warahmatullahi wabarakatuh.",
+                        '',
+                        '(Dikirim melalui formulir kontak website pesantrenperadaban.my.id)'
+                    ].join('\n');
+                    const waUrl = 'https://wa.me/6285210738001?text=' + encodeURIComponent(waText);
+                    const waWindow = window.open(waUrl, '_blank');
+                    if (waWindow) {
+                        waWindow.opener = null;
+                    } else {
+                        window.location.href = waUrl;
+                    }
+
                     successMessage.style.display = 'block';
-                    
-                    // Reset form
                     contactForm.reset();
-                    
-                    // Scroll to success message
                     successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    
-                    // Hide success message after 5 seconds
                     setTimeout(() => {
                         successMessage.style.display = 'none';
-                    }, 5000);
-                    
-                    // Log data (in real app, send to server)
-                    console.log('Form submitted:', data);
-                    
-                    // Example: Send to Google Sheets
-                    // fetch('YOUR_GOOGLE_APPS_SCRIPT_URL', {
-                    //     method: 'POST',
-                    //     body: JSON.stringify(data),
-                    //     headers: { 'Content-Type': 'application/json' }
-                    // });
+                    }, 12000);
                 });
             }
             
