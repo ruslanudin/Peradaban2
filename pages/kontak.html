@@ -19,8 +19,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../premium.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"></noscript>
     <link rel="icon" href="../assets/logo-peradaban.png" type="image/png">
 </head>
 <body class="pp-page-kontak">
@@ -87,6 +87,7 @@
 
     <!-- Contact Information & Form -->
     <section class="pp-contact-section">
+        <h2 class="visually-hidden">Informasi Kontak</h2>
         <div class="pp-container">
             <div class="pp-contact-main">
                 <!-- Sidebar Kontak -->
@@ -243,7 +244,7 @@
                                     <i class="fas fa-tag"></i>
                                     Subjek Pesan
                                 </label>
-                                <select name="subject" class="pp-form-control" required>
+                                <select name="subject" class="pp-form-control" required aria-label="Subjek pesan">
                                     <option value="">Pilih subjek pesan</option>
                                     <option value="Informasi Program">Informasi Program Pendidikan</option>
                                     <option value="Pendaftaran Santri">Pendaftaran Santri Baru</option>
@@ -366,7 +367,7 @@
             </div>
             
             <div class="pp-map-container">
-                <iframe
+                <iframe title="Peta lokasi Pesantren Peradaban"
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3759.0679475311117!2d108.05127422500313!3d-7.602655942412305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e65e3fe4771a08f%3A0xa4d9ed09a842548!2sSMA%20Pesantren%20Peradaban!5e1!3m2!1sen!2sid!4v1770529650441!5m2!1sen!2sid"
                     class="pp-map-frame"
                     allowfullscreen=""

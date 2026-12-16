@@ -2274,6 +2274,7 @@ function pp_initAccordion() {
         const content = header.nextElementSibling;
         if (content) {
             content.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
+            content.inert = !shouldOpen;
             if (shouldOpen) {
                 const accordionItem = header.parentElement;
                 if (accordionItem) {
@@ -2301,6 +2302,7 @@ function pp_initAccordion() {
                     const otherContent = otherHeader.nextElementSibling;
                     if (otherContent) {
                         otherContent.setAttribute('aria-hidden', 'true');
+                        otherContent.inert = true;
                         otherContent.style.maxHeight = '0';
                     }
                 });
@@ -2319,6 +2321,7 @@ function pp_initAccordion() {
             
             if (accordionContent) {
                 accordionContent.setAttribute('aria-hidden', isExpanded);
+                accordionContent.inert = isExpanded;
                 
                 if (!isExpanded) {
                     accordionContent.style.maxHeight = '0';
