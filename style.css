@@ -2407,71 +2407,71 @@ body.touch-device .nav-menu .dropdown.active .dropdown-menu {
 }
 
 .pp-page-fasilitas {
-    --pp-bg-image: url("assets/gallery/Fasilitas.jpeg");
+    --pp-bg-image: url("assets/gallery/fasilitas.webp");
 }
 
 .pp-page-kontak {
-    --pp-bg-image: url("assets/gallery/Gedung sekolah.jpeg");
+    --pp-bg-image: url("assets/gallery/gedung-sekolah.webp");
 }
 
 .pp-page-smp {
-    --pp-bg-image: url("assets/gallery/Ruang kelas.jpeg");
+    --pp-bg-image: url("assets/gallery/laboratorium-komputer.webp");
 }
 
 .pp-page-sma-fullday {
-    --pp-bg-image: url("assets/gallery/KBM1.jpeg");
+    --pp-bg-image: url("assets/gallery/kbm1.webp");
 }
 
 .pp-page-sma-boarding {
-    --pp-bg-image: url("assets/gallery/Asrama .jpeg");
+    --pp-bg-image: url("assets/gallery/asrama.webp");
 }
 
 .pp-page-pengajar {
-    --pp-bg-image: url("assets/gallery/pengajar.jpeg");
+    --pp-bg-image: url("assets/gallery/pengajar.webp");
 }
 
 .pp-page-tentang {
-    --pp-bg-image: url("assets/gallery/Tentang.jpeg");
+    --pp-bg-image: url("assets/gallery/tentang.webp");
 }
 
 .pp-page-prestasi {
-    --pp-bg-image: url("assets/gallery/Prestasi.jpeg");
+    --pp-bg-image: url("assets/gallery/prestasi.webp");
 }
 
 .pp-page-profil {
-    --pp-bg-image: url("assets/gallery/PBL.jpeg");
+    --pp-bg-image: url("assets/gallery/pbl.webp");
 }
 
 .pp-page-kegiatan {
-    --pp-bg-image: url("assets/gallery/Olahraga.jpeg");
+    --pp-bg-image: url("assets/gallery/olahraga.webp");
 }
 
 .pp-page-alumni {
-    --pp-bg-image: url("assets/gallery/Wisuda1.jpeg");
+    --pp-bg-image: url("assets/gallery/wisuda1.webp");
 }
 
 .pp-page-faq {
-    --pp-bg-image: url("assets/gallery/Shalat jamaah.jpeg");
+    --pp-bg-image: url("assets/gallery/shalat-jamaah.webp");
 }
 
 .pp-page-psb {
-    --pp-bg-image: url("assets/heroPSB.png");
+    --pp-bg-image: url("assets/hero-psb.webp");
 }
 
 .pp-page-smp {
-    --pp-bg-image: url("assets/heroSMP.png");
+    --pp-bg-image: url("assets/hero-smp.webp");
 }
 
 .pp-page-sma-fullday {
-    --pp-bg-image: url("assets/heroSMAF.jpeg");
+    --pp-bg-image: url("assets/hero-smaf.webp");
 }
 
 .pp-page-sma-boarding {
-    --pp-bg-image: url("assets/heroSMAB.jpeg");
+    --pp-bg-image: url("assets/hero-smab.webp");
 }
 
 .pp-page-psb .pp-page-header::before {
-    background-image: url("assets/heroPSB.png");
+    background-image: url("assets/hero-psb.webp");
     background-position: center;
 }
 
