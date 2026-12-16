@@ -1,0 +1,607 @@
+/* =====================================================================
+   PREMIUM LAYER — Pesantren Peradaban
+   Lapisan desain yang dimuat SETELAH style.css di semua halaman.
+   Hanya menimpa tampilan (warna, tipografi, kartu, tombol), tidak
+   mengubah struktur/isi. Hapus <link> premium.css untuk kembali ke
+   tampilan lama.
+   ===================================================================== */
+
+:root {
+    --navy: #0b2350;
+    --navy-light: #17356f;
+    --navy-dark: #061633;
+    --gold: #c9a03d;
+    --gold-light: #e2c172;
+    --gold-dark: #a9822a;
+    --ivory: #faf7f0;
+    --light-gray: #f7f4ec;
+    --text: #27324a;
+    --dark-gray: #5f6b80;
+
+    --pp-navy: #0b2350;
+    --pp-gold: #c9a03d;
+    --pp-light-gray: #efe9db;
+
+    --font-display: 'Fraunces', 'Plus Jakarta Sans', Georgia, serif;
+
+    --pm-radius: 20px;
+    --pm-border: 1px solid rgba(11, 35, 80, 0.07);
+    --pm-shadow: 0 1px 2px rgba(11, 35, 80, 0.04), 0 14px 34px -14px rgba(11, 35, 80, 0.14);
+    --pm-shadow-hover: 0 2px 4px rgba(11, 35, 80, 0.05), 0 28px 56px -20px rgba(11, 35, 80, 0.26);
+    --pm-gold-grad: linear-gradient(135deg, #e2c172 0%, #c9a03d 50%, #a9822a 100%);
+    --pm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: rgba(201, 160, 61, 0.28);
+    color: var(--navy-dark);
+}
+
+/* ---------- Tipografi judul ---------- */
+.section-title,
+.slide-title,
+.cta-title,
+.pp-page-header h1,
+.pp-section-title,
+.pp-page-title {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.section-title {
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    line-height: 1.12;
+    margin-bottom: 1.1rem;
+}
+
+.section-title span,
+.slide-title span,
+.cta-title span {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--gold);
+}
+
+/* Ornamen kecil di bawah judul section */
+.section-header .section-title::after {
+    content: "";
+    display: block;
+    width: 84px;
+    height: 10px;
+    margin: 1.1rem auto 0;
+    background:
+        linear-gradient(90deg, transparent, var(--gold)) left center / 34px 1px no-repeat,
+        linear-gradient(270deg, transparent, var(--gold)) right center / 34px 1px no-repeat,
+        radial-gradient(circle, var(--gold) 0 2.5px, transparent 3px) center / 10px 10px no-repeat;
+}
+
+.section-header {
+    margin-bottom: 3.5rem;
+}
+
+.section-subtitle {
+    font-size: 1.05rem;
+    color: var(--dark-gray);
+    max-width: 640px;
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+    padding: 15px 32px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    box-shadow: none;
+    transition: transform 0.35s var(--pm-ease), box-shadow 0.35s var(--pm-ease),
+                background 0.35s var(--pm-ease), color 0.35s var(--pm-ease), border-color 0.35s var(--pm-ease);
+}
+
+.btn:hover,
+.btn:active,
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-outline:hover {
+    letter-spacing: 0.02em;
+}
+
+.btn-primary {
+    background: var(--pm-gold-grad);
+    background-size: 160% 160%;
+    background-position: 0% 50%;
+    color: var(--navy-dark);
+    box-shadow: 0 10px 24px -10px rgba(169, 130, 42, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-primary:hover {
+    background: var(--pm-gold-grad);
+    background-size: 160% 160%;
+    background-position: 100% 50%;
+    color: var(--navy-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px -12px rgba(169, 130, 42, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-secondary {
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.btn-secondary:hover {
+    background: #fff;
+    color: var(--navy);
+    border-color: #fff;
+}
+
+.btn-outline {
+    border: 1.5px solid rgba(11, 35, 80, 0.22);
+    color: var(--navy);
+    background: #fff;
+}
+
+.btn-outline:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+    box-shadow: 0 16px 30px -14px rgba(11, 35, 80, 0.55);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+.header:not(.header-transparent) {
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    box-shadow: 0 1px 0 rgba(11, 35, 80, 0.06), 0 10px 30px -18px rgba(11, 35, 80, 0.25);
+}
+
+/* ---------- Hero ---------- */
+.slide-overlay {
+    background:
+        radial-gradient(120% 90% at 50% 0%, rgba(6, 22, 51, 0.15) 0%, rgba(6, 22, 51, 0.55) 60%, rgba(6, 22, 51, 0.85) 100%),
+        linear-gradient(115deg, rgba(6, 22, 51, 0.82) 0%, rgba(11, 35, 80, 0.55) 50%, rgba(11, 35, 80, 0.72) 100%);
+}
+
+.slide-tag {
+    background: rgba(201, 160, 61, 0.14);
+    color: var(--gold-light);
+    border: 1px solid rgba(226, 193, 114, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    padding: 0.55rem 1.25rem;
+}
+
+.slide-title {
+    font-size: clamp(2.3rem, 4.6vw, 3.9rem);
+    line-height: 1.08;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
+}
+
+.slide-title span {
+    color: var(--gold-light);
+}
+
+.slide-description {
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.hero-video-card {
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(6, 22, 51, 0.55);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+}
+
+.hero-video-player {
+    border-radius: 14px;
+}
+
+/* ---------- Kartu (umum) ---------- */
+.achievement-card,
+.program-card,
+.facility-card,
+.testimonial-card,
+.pp-card,
+.pp-stat-card,
+.social-proof-stat,
+.stat-item,
+.partner-logo,
+.trustbar-item {
+    border-radius: var(--pm-radius);
+    border: var(--pm-border);
+    box-shadow: var(--pm-shadow);
+    background-color: #fff;
+    transition: transform 0.45s var(--pm-ease), box-shadow 0.45s var(--pm-ease), border-color 0.45s var(--pm-ease);
+}
+
+.achievement-card:hover,
+.program-card:hover,
+.facility-card:hover,
+.testimonial-card:hover,
+.pp-card:hover,
+.trustbar-item:hover,
+.partner-logo:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--pm-shadow-hover);
+    border-color: rgba(201, 160, 61, 0.35);
+}
+
+/* Matikan bingkai animasi lama agar lebih tenang */
+.achievement-card::after {
+    display: none;
+}
+
+/* Ikon dalam lencana emas */
+.achievement-icon,
+.program-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 1.5rem;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+    color: var(--gold-dark);
+    background:
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(135deg, rgba(226, 193, 114, 0.9), rgba(201, 160, 61, 0.15)) border-box;
+    border: 1px solid transparent;
+    box-shadow: 0 10px 22px -12px rgba(169, 130, 42, 0.55), inset 0 0 0 6px rgba(201, 160, 61, 0.07);
+}
+
+.achievement-card:hover .achievement-icon,
+.program-card:hover .program-icon {
+    transform: none;
+    color: #fff;
+    background:
+        var(--pm-gold-grad) padding-box,
+        var(--pm-gold-grad) border-box;
+}
+
+.achievement-title,
+.program-title {
+    letter-spacing: -0.01em;
+}
+
+.achievement-description,
+.program-description {
+    line-height: 1.7;
+}
+
+/* Grid: kartu sisa di baris terakhir ditaruh di tengah */
+.achievement-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.75rem;
+}
+
+.achievement-grid > * {
+    flex: 1 1 300px;
+    max-width: calc((100% - 3.5rem) / 3);
+}
+
+#pengelola .pp-grid-3cols {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.75rem;
+}
+
+#pengelola .pp-grid-3cols > * {
+    flex: 1 1 300px;
+    max-width: calc((100% - 3.5rem) / 3);
+}
+
+@media (max-width: 1024px) {
+    .achievement-grid > *,
+    #pengelola .pp-grid-3cols > * {
+        max-width: calc((100% - 1.75rem) / 2);
+    }
+}
+
+@media (max-width: 680px) {
+    .achievement-grid > *,
+    #pengelola .pp-grid-3cols > * {
+        max-width: 100%;
+    }
+}
+
+/* ---------- Program ---------- */
+.program-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.program-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--pm-gold-grad);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--pm-ease);
+}
+
+.program-card:hover::before {
+    transform: scaleX(1);
+}
+
+.program-link {
+    font-weight: 700;
+    color: var(--gold-dark);
+}
+
+/* ---------- Fasilitas ---------- */
+.facility-card {
+    overflow: hidden;
+}
+
+.facility-image {
+    height: 230px;
+}
+
+.facility-image img {
+    transition: transform 0.9s var(--pm-ease);
+}
+
+.facility-card:hover .facility-image img {
+    transform: scale(1.06);
+}
+
+.facility-content {
+    padding: 1.5rem 1.6rem 1.75rem;
+}
+
+/* ---------- Tim pengelola ---------- */
+.pp-card {
+    border-top: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.pp-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--pm-gold-grad);
+}
+
+.pp-team-avatar {
+    box-shadow: 0 0 0 6px rgba(201, 160, 61, 0.12), 0 16px 30px -14px rgba(11, 35, 80, 0.4);
+}
+
+.pp-card-title {
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    border-bottom-color: rgba(11, 35, 80, 0.07);
+}
+
+.pp-role-text {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dark) !important;
+}
+
+/* ---------- Angka statistik ---------- */
+.stat-number,
+.pp-stat-number,
+.social-proof-stat strong,
+.social-proof-number {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    background: var(--pm-gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Testimoni ---------- */
+.testimonial-card {
+    padding-top: 3.25rem;
+}
+
+.testimonial-card::before {
+    content: "\201C";
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    top: 6px;
+    left: 22px;
+    color: rgba(201, 160, 61, 0.55);
+}
+
+.testimonial-quote {
+    font-size: 1.04rem;
+    color: var(--text);
+    font-style: italic;
+}
+
+.testimonial-meta {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(11, 35, 80, 0.07);
+}
+
+.testimonial-name {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+/* ---------- Mitra ---------- */
+.partner-logo img {
+    filter: grayscale(0.15);
+    transition: filter 0.4s ease, transform 0.4s var(--pm-ease);
+}
+
+.partner-logo:hover img {
+    filter: none;
+    transform: scale(1.04);
+}
+
+@media (max-width: 680px) {
+    .partner-logos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+
+/* ---------- Visi & Misi (akordion) ---------- */
+.pp-accordion-item {
+    border: var(--pm-border);
+    box-shadow: var(--pm-shadow);
+}
+
+/* ---------- Navigasi cepat (pill) ---------- */
+.anchor-nav-section a,
+.anchor-nav a {
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.anchor-nav-section a:hover,
+.anchor-nav a:hover {
+    border-color: rgba(201, 160, 61, 0.6);
+    color: var(--gold-dark);
+}
+
+/* ---------- Latar section bergantian (hangat) ---------- */
+#visi-misi,
+#testimoni,
+#alur-pendaftaran,
+.pp-section-light {
+    background-color: var(--ivory);
+}
+
+#program,
+#prestasi,
+#mitra,
+#alumni {
+    background-color: #fff;
+}
+
+/* ---------- CTA ---------- */
+.cta-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(60% 120% at 85% 0%, rgba(201, 160, 61, 0.22) 0%, transparent 60%),
+        radial-gradient(60% 120% at 0% 100%, rgba(23, 53, 111, 0.55) 0%, transparent 70%),
+        var(--navy-dark);
+}
+
+.cta-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(45deg, rgba(226, 193, 114, 0.05) 25%, transparent 25%, transparent 75%, rgba(226, 193, 114, 0.05) 75%),
+        linear-gradient(45deg, rgba(226, 193, 114, 0.05) 25%, transparent 25%, transparent 75%, rgba(226, 193, 114, 0.05) 75%);
+    background-size: 44px 44px;
+    background-position: 0 0, 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 10%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, #000 10%, transparent 75%);
+    pointer-events: none;
+}
+
+.cta-section > * {
+    position: relative;
+}
+
+.cta-title {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+}
+
+/* ---------- Header halaman dalam ---------- */
+.pp-page-header {
+    position: relative;
+}
+
+.pp-page-header h1 {
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background: linear-gradient(180deg, var(--navy-dark) 0%, #040f24 100%);
+}
+
+/* Jejak alumni: 4 kartu sejajar di layar lebar */
+@media (min-width: 1025px) {
+    #alumni .achievement-grid > * {
+        flex-basis: 220px;
+        max-width: calc((100% - 5.25rem) / 4);
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+/* Jarak antar tombol yang berdampingan */
+.text-center > .btn + .btn {
+    margin-left: 0.75rem;
+}
+
+@media (max-width: 480px) {
+    .text-center > .btn + .btn {
+        margin-left: 0;
+        margin-top: 0.75rem;
+    }
+}
+
+/* Teks khusus pembaca layar (sebelumnya tampil "Slide 1 of 1" di pojok) */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* ---------- Kurangi gerak bila diminta pengguna ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .achievement-card,
+    .program-card,
+    .facility-card,
+    .testimonial-card,
+    .pp-card,
+    .facility-image img,
+    .btn {
+        transition: none !important;
+    }
+}
