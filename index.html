@@ -17,14 +17,42 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preload" as="image" href="assets/hero-psb.webp" type="image/webp">
+    <link rel="preload" as="image" href="assets/hero-psb.webp" type="image/webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"></noscript>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="premium.css">
     <link rel="icon" href="assets/logo-peradaban.png" type="image/png">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Pesantren Peradaban",
+  "url": "https://pesantrenperadaban.my.id/",
+  "logo": "https://pesantrenperadaban.my.id/assets/logo-peradaban.png",
+  "image": "https://pesantrenperadaban.my.id/assets/og-image.jpg",
+  "description": "Pendidikan Islam terpadu jenjang SMP dan SMA dengan program tahfiz, pembinaan karakter, dan penguatan akademik.",
+  "foundingDate": "2021",
+  "telephone": "+62-852-1073-8001",
+  "email": "pesantrenperadaban01@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Cintabodas",
+    "addressLocality": "Culamega",
+    "addressRegion": "Jawa Barat",
+    "addressCountry": "ID"
+  },
+  "sameAs": [
+    "https://www.instagram.com/pesantrenperadaban.id/",
+    "https://www.facebook.com/pesantrenperadaban.id",
+    "https://www.youtube.com/@smapesantrenperadaban",
+    "https://www.tiktok.com/@pesantrenperadaban"
+  ]
+}
+    </script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Lewati ke konten</a>
@@ -102,7 +130,7 @@
         <aside class="hero-video-teaser hero-video-teaser-desktop" aria-label="Testimoni Alumni">
             <div class="hero-video-card">
                 <p class="hero-video-eyebrow">Testimoni Alumni</p>
-                <h3 class="hero-video-title">Bukti Nyata, Bukan Janji</h3>
+                <p class="hero-video-title">Bukti Nyata, Bukan Janji</p>
                 <!-- <p class="hero-video-caption">Lihat cerita alumni yang sukses lanjut kuliah.</p> -->
                 <video class="hero-video-player" controls preload="metadata" playsinline 
        poster="assets/gallery/alumni/ismail-hidayat.webp">
@@ -118,7 +146,7 @@
         <div class="container">
             <div class="hero-video-card">
                 <p class="hero-video-eyebrow">Testimoni Alumni</p>
-                <h3 class="hero-video-title">Bukti Nyata, Bukan Janji</h3>
+                <p class="hero-video-title">Bukti Nyata, Bukan Janji</p>
                 <p class="hero-video-caption">Lihat cerita alumni yang sukses lanjut kuliah.</p>
                 <video class="hero-video-player" controls preload="none" playsinline poster="assets/gallery/alumni/ismail-hidayat.webp">
                     <source src="assets/psb-alumni.mp4" type="video/mp4">
@@ -131,6 +159,7 @@
 
     <!-- Trust Bar -->
     <section class="trustbar-section pp-reveal" aria-label="Kepercayaan">
+        <h2 class="visually-hidden">Keunggulan Singkat Pesantren Peradaban</h2>
         <div class="container">
             <div class="trustbar">
                 <div class="trustbar-item">
@@ -393,31 +422,31 @@
             <div class="facility-grid">
                 <div class="facility-card">
                     <div class="facility-image">
-                        <img loading="lazy" decoding="async" src="assets/gallery/kbm1.webp" alt="Perpustakaan Modern">
+                        <img loading="lazy" decoding="async" src="assets/gallery/fasilitas/musholla-ikhwan.webp" alt="Santri ikhwan shalat berjamaah di musholla">
                     </div>
                     <div class="facility-content">
-                        <h3 class="facility-title">Perpustakaan Modern</h3>
-                        <p class="facility-description">Koleksi lengkap buku agama, umum, dan digital untuk menunjang proses belajar.</p>
+                        <h3 class="facility-title">Musholla Ikhwan &amp; Akhwat</h3>
+                        <p class="facility-description">Musholla terpisah untuk santri ikhwan dan akhwat, pusat shalat berjamaah, kajian, dan setoran hafalan.</p>
                     </div>
                 </div>
                 
                 <div class="facility-card">
                     <div class="facility-image">
-                        <img loading="lazy" decoding="async" src="assets/gallery/laboratorium-komputer.webp" alt="Laboratorium Komputer">
+                        <img loading="lazy" decoding="async" src="assets/gallery/laboratorium-komputer.webp" alt="Santri belajar menggunakan laptop di laboratorium komputer">
                     </div>
                     <div class="facility-content">
                         <h3 class="facility-title">Laboratorium Komputer</h3>
-                        <p class="facility-description">Fasilitas komputer terkini untuk pembelajaran teknologi dan digital.</p>
+                        <p class="facility-description">Ruang belajar teknologi dan digital, tempat santri berlatih membuat karya seperti aplikasi dan media pembelajaran.</p>
                     </div>
                 </div>
                 
                 <div class="facility-card">
                     <div class="facility-image">
-                        <img loading="lazy" decoding="async" src="assets/gallery/asrama.webp" alt="Asrama Nyaman">
+                        <img loading="lazy" decoding="async" src="assets/gallery/asrama.webp" alt="Gedung asrama dan lapangan serba guna Pesantren Peradaban">
                     </div>
                     <div class="facility-content">
-                        <h3 class="facility-title">Asrama Nyaman</h3>
-                        <p class="facility-description">Kamar asrama yang nyaman dengan fasilitas lengkap untuk tinggal santri.</p>
+                        <h3 class="facility-title">Asrama Santri</h3>
+                        <p class="facility-description">Gedung asrama dua lantai yang terpisah untuk santri ikhwan dan akhwat, dengan lapangan serba guna di depannya.</p>
                     </div>
                 </div>
             </div>
@@ -520,34 +549,61 @@
                 <p class="section-subtitle">Kebanggaan atas capaian santri dalam bidang akademik dan non-akademik</p>
             </div>
             
-            <div class="achievement-grid">
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-trophy"></i>
+            <article class="pm-featured-achievement">
+                <figure class="pm-fa-media">
+                    <img loading="lazy" decoding="async" src="assets/gallery/prestasi-jurumyah-app.webp" width="727" height="811" alt="Poster Juara Harapan 2 Santrivision 2026 Kemenag kategori Digital Innovation &amp; Tech: Tim Santri Dev Pesantren Peradaban dengan karya Jurumyah App">
+                </figure>
+                <div class="pm-fa-body">
+                    <span class="pm-fa-badge"><i class="fas fa-trophy" aria-hidden="true"></i> Juara Harapan 2</span>
+                    <p class="pm-fa-category">Santrivision 2026 &middot; Digital Innovation &amp; Tech</p>
+                    <h3 class="pm-fa-title">Jurumyah App</h3>
+                    <p class="pm-fa-desc">Karya <em>Web &amp; Mobile Interactive E-Module &ldquo;Jurumyah App&rdquo;</em> oleh Tim Santri Dev Pesantren Peradaban meraih Juara Harapan 2 kategori Inovasi Digital dan Teknologi Pesantren pada <strong>Santrivision 2026</strong>, lomba tingkat nasional yang diselenggarakan Direktorat Jenderal Pesantren Kementerian Agama RI dalam rangkaian Hari Santri 2026.</p>
+                    <div class="pm-fa-team">
+                        <p class="pm-fa-team-label">Tim Santri Dev</p>
+                        <ul>
+                            <li>Ust. Ruslanudin, S.Pd., Gr.</li>
+                            <li>Nabila Ulfa Rasyida</li>
+                            <li>Naylal Muna Annazula</li>
+                        </ul>
                     </div>
-                    <h3 class="achievement-title">Juara 1 MTQ Nasional</h3>
-                    <p class="achievement-description">Santri kami meraih juara 1 Musabaqah Tilawatil Qur'an tingkat nasional 2023.</p>
+                    <a href="pages/prestasi.html" class="btn btn-outline">Lihat Prestasi Lainnya</a>
                 </div>
-                
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-medal"></i>
-                    </div>
-                    <h3 class="achievement-title">Olimpiade Sains</h3>
-                    <p class="achievement-description">Peraih medali perak Olimpiade Sains Nasional bidang Matematika 2023.</p>
+            </article>
+            <div class="pm-scholarship pm-scholarship-compact pm-tahfizh">
+                <div class="pm-sch-body">
+                    <span class="pm-fa-badge"><i class="fas fa-book-quran" aria-hidden="true"></i> Capaian Tertinggi Tahfizh</span>
+                    <h3 class="pm-fa-title">Hafalan 24 Juz <span class="pm-nowrap">Al-Qur&#39;an</span></h3>
+                    <p class="pm-fa-desc">Capaian hafalan tertinggi santri SMA Pesantren Peradaban sejauh ini, diraih oleh dua santriwati.</p>
                 </div>
-                
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-award"></i>
+                <div class="pm-sch-stats">
+                    <div class="pm-sch-total">
+                        <span class="pm-sch-number">24</span>
+                        <span class="pm-sch-unit">juz hafalan<br>capaian tertinggi santri</span>
                     </div>
-                    <h3 class="achievement-title">Hafiz 30 Juz</h3>
-                    <p class="achievement-description">10 santri berhasil menyelesaikan hafalan 30 juz dalam 2 tahun terakhir.</p>
+                    <ul class="pm-tz-names">
+                        <li><span class="pm-tz-name">Dina Nurhaliza</span><span class="pm-tz-juz">24 Juz</span></li>
+                        <li><span class="pm-tz-name">Dini Nurhaliza</span><span class="pm-tz-juz">24 Juz</span></li>
+                    </ul>
                 </div>
             </div>
-            
-            <div class="text-center">
-                <a href="pages/prestasi.html" class="btn btn-outline">Lihat Prestasi Lainnya</a>
+            <div class="pm-scholarship pm-scholarship-compact">
+                <div class="pm-sch-body">
+                    <span class="pm-fa-badge"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Beasiswa Santri BAZNAS</span>
+                    <h3 class="pm-fa-title">Penerima Beasiswa Santri BAZNAS</h3>
+                    <p class="pm-fa-desc">Santri Pesantren Peradaban lolos seleksi Beasiswa Santri BAZNAS setiap tahun sejak 2023/2024.</p>
+                </div>
+                <div class="pm-sch-stats">
+                    <div class="pm-sch-total">
+                        <span class="pm-sch-number">72</span>
+                        <span class="pm-sch-unit">santri penerima<br>Beasiswa Santri BAZNAS</span>
+                    </div>
+                    <ul class="pm-sch-years">
+                        <li><span class="pm-sch-year">2023/2024</span><span class="pm-sch-bar" style="--w:100%"></span><span class="pm-sch-count">29 santri</span></li>
+                        <li><span class="pm-sch-year">2024/2025</span><span class="pm-sch-bar" style="--w:79%"></span><span class="pm-sch-count">23 santri</span></li>
+                        <li><span class="pm-sch-year">2025/2026</span><span class="pm-sch-bar" style="--w:34%"></span><span class="pm-sch-count">10 santri</span></li>
+                        <li><span class="pm-sch-year">2026/2027</span><span class="pm-sch-bar" style="--w:34%"></span><span class="pm-sch-count">10 santri</span></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
@@ -570,8 +626,8 @@
                     <div class="stat-label">Lanjut Kuliah</div>
                 </div>
                 <div class="social-proof-stat">
-                    <div class="stat-number">15</div>
-                    <div class="stat-label">Juz Tahfiz Lulusan</div>
+                    <div class="stat-number">3&ndash;15 Juz</div>
+                    <div class="stat-label">Target Hafalan Lulusan</div>
                 </div>
             </div>
 
@@ -650,8 +706,8 @@
                     <div class="pp-stat-label">Lanjut Kerja</div>
                 </div>
                 <div class="pp-stat-card">
-                    <div class="stat-number">15</div>
-                    <div class="pp-stat-label">Juz Tahfiz Lulusan</div>
+                    <div class="stat-number">3&ndash;15 Juz</div>
+                    <div class="pp-stat-label">Target Hafalan Lulusan</div>
                 </div>
                 <div class="pp-stat-card">
                     <div class="pp-stat-number">2021</div>
@@ -664,14 +720,14 @@
                     <div class="achievement-icon">
                         <i class="fas fa-graduation-cap"></i>
                     </div>
-                    <h3 class="achievement-title">40+ Alumni Studi Lanjut </h3>
+                    <h3 class="achievement-title">60+ Alumni Studi Lanjut</h3>
                     <p class="achievement-description">Data lulusan yang melanjutkan studi sebagai bukti pembinaan akademik dan karakter yang berkelanjutan.</p>
                 </div>
                 <div class="achievement-card">
                     <div class="achievement-icon">
                         <i class="fas fa-briefcase"></i>
                     </div>
-                    <h3 class="achievement-title">20+ Alumni Bekerja </h3>
+                    <h3 class="achievement-title">20+ Alumni Bekerja</h3>
                     <p class="achievement-description">Alumni terserap di berbagai sektor kerja sebagai bukti kesiapan karier dan pembinaan karakter yang konsisten.</p>
                 </div>
                 

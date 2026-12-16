@@ -14,13 +14,14 @@
     --gold-light: #e2c172;
     --gold-dark: #a9822a;
     --ivory: #faf7f0;
+    --gold-text: #87661b; /* emas gelap untuk teks kecil: kontras >= 4.5:1 di latar putih */
     --light-gray: #f7f4ec;
     --text: #27324a;
-    --dark-gray: #5f6b80;
+    --dark-gray: #56627a;
 
     --pp-navy: #0b2350;
     --pp-gold: #c9a03d;
-    --pp-light-gray: #efe9db;
+    --pp-light-gray: #f4efe3;
 
     --font-display: 'Fraunces', 'Plus Jakarta Sans', Georgia, serif;
 
@@ -599,6 +600,257 @@ button:focus-visible {
     border: 0 !important;
 }
 
+/* Ruang untuk header tetap di halaman dalam sejak awal (cegah layout shift;
+   script.js tetap menyesuaikan nilainya setelah halaman dimuat) */
+body[class^="pp-page-"] {
+    padding-top: 90px;
+}
+
+/* ---------- Kartu prestasi unggulan ---------- */
+.pm-featured-achievement {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 980px;
+    margin: 0 auto 2.5rem;
+    padding: 1.75rem;
+    background: #fff;
+    border: var(--pm-border);
+    border-radius: 28px;
+    box-shadow: var(--pm-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.pm-featured-achievement::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: var(--pm-gold-grad);
+}
+
+.pm-fa-media {
+    margin: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 48px -24px rgba(11, 35, 80, 0.45);
+}
+
+.pm-fa-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pm-fa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background: var(--pm-gold-grad);
+    color: var(--navy-dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+}
+
+.pm-fa-category {
+    margin: 1.1rem 0 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+}
+
+.pm-fa-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin: 0 0 0.75rem;
+}
+
+.pm-fa-desc {
+    color: var(--dark-gray);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+}
+
+.pm-fa-team {
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    background: var(--ivory);
+    border: 1px solid rgba(201, 160, 61, 0.25);
+    margin-bottom: 1.5rem;
+}
+
+.pm-fa-team-label {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+}
+
+.pm-fa-team ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+    line-height: 1.8;
+}
+
+.pm-fa-team li::before {
+    content: "\2726";
+    color: var(--gold);
+    margin-right: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.pm-fa-note {
+    text-align: center;
+    color: var(--dark-gray);
+    font-style: italic;
+}
+
+@media (max-width: 760px) {
+    .pm-featured-achievement {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.25rem;
+    }
+}
+
+/* ---------- Beasiswa BAZNAS ---------- */
+.pm-scholarship {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 980px;
+    margin: 0 auto 2.5rem;
+    padding: 1.75rem;
+    background: #fff;
+    border: var(--pm-border);
+    border-radius: 28px;
+    box-shadow: var(--pm-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.pm-scholarship::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, #1f6b45, #2f8a5b, #c9a03d);
+}
+
+.pm-scholarship .pm-fa-title {
+    margin-top: 1rem;
+}
+
+.pm-sch-media {
+    margin: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 48px -24px rgba(11, 35, 80, 0.4);
+}
+
+.pm-sch-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pm-sch-total {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.pm-sch-number {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(3rem, 6vw, 4.25rem);
+    line-height: 1;
+    background: var(--pm-gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.pm-sch-unit {
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.35;
+}
+
+.pm-sch-years {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.pm-sch-years li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr 5.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.92rem;
+}
+
+.pm-sch-year {
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.pm-sch-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(11, 35, 80, 0.07);
+    position: relative;
+    overflow: hidden;
+}
+
+.pm-sch-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w);
+    border-radius: inherit;
+    background: var(--pm-gold-grad);
+}
+
+.pm-sch-count {
+    text-align: right;
+    color: var(--dark-gray);
+    font-weight: 600;
+}
+
+.pm-scholarship-compact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+
+@media (max-width: 760px) {
+    .pm-scholarship,
+    .pm-scholarship-compact {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.25rem;
+    }
+
+    .pm-sch-years li {
+        grid-template-columns: 4.8rem 1fr 4.6rem;
+    }
+}
+
 /* =====================================================================
    SENTUHAN ISLAMI
    ===================================================================== */
@@ -779,4 +1031,106 @@ button:focus-visible {
     .btn {
         transition: none !important;
     }
+}
+
+.pp-feature-title {
+    font-size: 1rem;
+}
+
+/* Kontras teks (aksesibilitas) */
+.pp-stat-label {
+    color: var(--dark-gray) !important;
+}
+
+.pp-alumni-badge {
+    color: var(--gold-text) !important;
+}
+
+.pp-alumni-role,
+.pp-role-text,
+.pm-fa-category,
+.ayat-source,
+.program-link {
+    color: var(--gold-text) !important;
+}
+
+.pp-alumni-name {
+    font-size: 1.05rem;
+}
+
+.pp-stat-label {
+    opacity: 1 !important;
+}
+
+/* Kata emas pada judul di latar terang: sedikit lebih gelap agar kontras >= 3:1 */
+.section-title span,
+.pp-section-title span {
+    color: #9c7a26;
+}
+
+.pp-info-value a,
+.pp-department-phone,
+.pp-department-email {
+    color: var(--gold-text) !important;
+}
+
+p.pp-counter-label {
+    font-weight: 700;
+}
+
+/* Fasilitas: foto asli berorientasi potret, beri ruang lebih */
+.pp-facility-img{height:250px}
+.pp-facility-img img{object-position:center 40%}
+
+/* ---------- Capaian Tahfizh ---------- */
+@media (min-width: 769px) {
+    .pm-fa-reverse .pm-fa-media { order: 2; }
+    .pm-fa-reverse { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+}
+
+.pm-tahfizh::before {
+    background: linear-gradient(90deg, #c9a03d, #2f8a5b, #1f6b45);
+}
+
+.pm-tz-names {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.pm-tz-names li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    border-radius: 14px;
+    background: #fbf8f1;
+    border: 1px solid rgba(201, 160, 61, 0.28);
+}
+
+.pm-tz-name {
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.pm-tz-juz {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1f6b45;
+    background: rgba(47, 138, 91, 0.1);
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+}
+
+.pm-nowrap { white-space: nowrap; }
+
+/* Subjudul peta kontak berada di atas latar navy */
+.pp-map-subtitle { color: rgba(255, 255, 255, 0.82) !important; }
+
+/* Grid fasilitas: 4 kartu per baris, lebar dibatasi agar foto tetap tajam */
+@media (min-width: 769px) {
+    .pp-facility-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
 }
