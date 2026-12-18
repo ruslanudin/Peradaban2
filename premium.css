@@ -1616,12 +1616,14 @@ p.pp-counter-label {
     align-items: flex-end;
     min-height: clamp(360px, 46vh, 460px);
     padding: 3rem 0 2.75rem;
+    /* body sudah diberi padding setinggi navbar, jadi tidak perlu jarak putih lagi */
+    margin-top: 0;
     background: var(--navy-dark);
 }
 
 .pp-page-header--v2::before {
     z-index: -2;
-    background-position: center 40%;
+    background-position: center 58%;
     transform: scale(1.02);
 }
 
