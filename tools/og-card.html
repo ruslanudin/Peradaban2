@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Pembuat gambar pratinjau link (1200x630)</title>
+<!--
+  Alat bantu untuk membuat gambar pratinjau link (WhatsApp, Facebook, X).
+  Buka di browser dengan ukuran jendela 1200x630, lalu ambil tangkapan layar.
+  Parameter: img (path foto dari root situs), eyebrow, title, sub, pos (object-position), home=1
+  Contoh: tools/og-card.html?img=assets/gallery/fasilitas.webp&eyebrow=Sarana%20Pesantren&title=Fasilitas
+  Simpan tangkapan layar sebagai JPG di assets/og/<halaman>.jpg (beranda.jpg untuk index.html),
+  lalu pastikan og:image dan twitter:image di halaman itu menunjuk ke file tersebut.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block">
+<style>
+  :root { --navy:#0b2350; --navy2:#13306a; --gold:#d4a843; --gold-light:#ecd08a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1200px; height:630px; overflow:hidden; background:var(--navy); }
+  .card { position:relative; width:1200px; height:630px; overflow:hidden; font-family:"Plus Jakarta Sans", sans-serif; color:#fff; }
+  .photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .shade { position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(11,35,80,.97) 0%, rgba(11,35,80,.92) 34%, rgba(11,35,80,.55) 58%, rgba(11,35,80,.08) 82%, rgba(11,35,80,0) 100%),
+               linear-gradient(0deg, rgba(11,35,80,.55) 0%, rgba(11,35,80,0) 35%); }
+  .home .photo { left:470px; width:860px; object-position:0 50%; }
+  .home .shade { background:linear-gradient(90deg, var(--navy) 0%, var(--navy) 470px, rgba(11,35,80,.85) 540px, rgba(11,35,80,0) 680px); }
+  .content { position:absolute; left:72px; top:0; bottom:0; width:640px; display:flex; flex-direction:column; justify-content:center; }
+  .brand { display:flex; align-items:center; gap:16px; margin-bottom:40px; }
+  .logo { width:84px; height:84px; border-radius:20px; background:#fff; display:grid; place-items:center; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  .logo img { width:70px; height:auto; }
+  .brand-name { font-weight:700; font-size:26px; letter-spacing:.2px; line-height:1.2; }
+  .brand-name small { display:block; font-weight:500; font-size:19px; color:rgba(255,255,255,.78); margin-top:3px; }
+  .eyebrow { display:inline-block; align-self:flex-start; font-weight:800; font-size:20px; letter-spacing:3.5px; text-transform:uppercase; color:var(--gold-light); margin-bottom:16px; }
+  .eyebrow.pill { border:2px solid rgba(212,168,67,.7); border-radius:999px; padding:9px 20px; letter-spacing:2.5px; }
+  h1 { font-family:"Fraunces", serif; font-weight:600; font-size:74px; line-height:1.04; letter-spacing:-.5px; text-shadow:0 2px 18px rgba(0,0,0,.25); }
+  h1 em { font-style:italic; color:var(--gold-light); }
+  .rule { width:84px; height:5px; border-radius:3px; background:var(--gold); margin:26px 0 22px; }
+  .sub { font-size:25px; line-height:1.45; color:rgba(255,255,255,.9); max-width:600px; }
+  .home .sub { max-width:430px; }
+  .bar { position:absolute; left:0; right:0; bottom:0; height:10px; background:linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); }
+  .site { position:absolute; right:40px; bottom:30px; font-weight:600; font-size:19px; color:rgba(255,255,255,.88); background:rgba(11,35,80,.6); padding:8px 16px; border-radius:999px; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <img class="photo" id="photo" alt="">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="brand">
+      <div class="logo"><img src="../assets/logo-peradaban.png" alt=""></div>
+      <div class="brand-name">Pesantren Peradaban<small>Culamega, Tasikmalaya</small></div>
+    </div>
+    <span class="eyebrow" id="eyebrow"></span>
+    <h1 id="title"></h1>
+    <div class="rule"></div>
+    <p class="sub" id="sub"></p>
+  </div>
+  <div class="site">pesantrenperadaban.my.id</div>
+  <div class="bar"></div>
+</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var photo = document.getElementById('photo');
+  photo.src = '../' + (q.get('img') || 'assets/gallery/tentang.webp');
+  if (q.get('pos')) photo.style.objectPosition = q.get('pos');
+  document.getElementById('eyebrow').textContent = q.get('eyebrow') || '';
+  if (q.get('pill')) document.getElementById('eyebrow').classList.add('pill');
+  var t = document.getElementById('title');
+  var title = q.get('title') || 'Pesantren Peradaban';
+  if (title === 'Pesantren Peradaban') { t.textContent = 'Pesantren '; var em = document.createElement('em'); em.textContent = 'Peradaban'; t.appendChild(em); }
+  else t.textContent = title;
+  document.getElementById('sub').textContent = q.get('sub') || '';
+  if (!q.get('sub')) document.querySelector('.rule').style.marginBottom = '0';
+  if (q.get('home')) { document.getElementById('card').classList.add('home'); document.querySelector('.brand').style.display = 'none'; document.querySelector('.content').insertAdjacentHTML('afterbegin', '<div class="logo" style="margin-bottom:34px"><img src="../assets/logo-peradaban.png" alt=""></div>'); }
+</script>
+</body>
+</html>
