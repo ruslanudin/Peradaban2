@@ -1639,7 +1639,35 @@ p.pp-counter-label {
 }
 
 .pp-page-alumni .pp-page-header--v2::before {
-    background-position: center 26%;
+    background-position: center 30%;
+}
+
+/* Varian untuk foto potret (mis. wisuda): foto di sisi kanan, teks di kiri */
+@media (min-width: 769px) {
+    .pp-page-header--split::before {
+        left: auto;
+        right: 0;
+        width: 56%;
+    }
+
+    .pp-page-alumni .pp-page-header--split::before {
+        background-position: center 40%;
+    }
+
+    .pp-page-header--split::after {
+        background:
+            linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-dark) 42%, rgba(6, 22, 51, 0.6) 50%, rgba(6, 22, 51, 0) 68%),
+            linear-gradient(0deg, rgba(6, 22, 51, 0.55) 0%, rgba(6, 22, 51, 0) 40%);
+    }
+
+    .pp-page-header--split .pp-page-header-content {
+        grid-template-columns: minmax(0, 36rem);
+        gap: 1.75rem;
+    }
+
+    .pp-page-header--split .pp-ph-quote {
+        max-width: 30rem;
+    }
 }
 
 .pp-page-header--v2 > .pp-container {
