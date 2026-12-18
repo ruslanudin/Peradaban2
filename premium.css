@@ -1845,6 +1845,11 @@ p.pp-counter-label {
     color: rgba(255, 255, 255, 0.78);
 }
 
+/* Galeri: foto sendiri, tidak sama dengan halaman Kegiatan */
+.pp-page-header--galeri::before {
+    background-image: url("assets/gallery/apel.webp");
+}
+
 /* Prestasi: satu lencana capaian */
 .pp-ph-badge {
     display: flex;
