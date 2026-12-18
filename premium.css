@@ -1656,11 +1656,11 @@ p.pp-counter-label {
 
     .pp-page-header--split::after {
         background:
-            linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-dark) 42%, rgba(6, 22, 51, 0.6) 50%, rgba(6, 22, 51, 0) 68%),
+            linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-dark) 46%, rgba(6, 22, 51, 0.65) 53%, rgba(6, 22, 51, 0) 70%),
             linear-gradient(0deg, rgba(6, 22, 51, 0.55) 0%, rgba(6, 22, 51, 0) 40%);
     }
 
-    .pp-page-header--split .pp-page-header-content {
+    .pp-page-header--v2.pp-page-header--split .pp-page-header-content {
         grid-template-columns: minmax(0, 36rem);
         gap: 1.75rem;
     }
