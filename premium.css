@@ -1614,7 +1614,7 @@ p.pp-counter-label {
     overflow: hidden;
     display: flex;
     align-items: flex-end;
-    min-height: clamp(360px, 46vh, 460px);
+    min-height: clamp(400px, 52vh, 500px);
     padding: 3rem 0 2.75rem;
     /* body sudah diberi padding setinggi navbar, jadi tidak perlu jarak putih lagi */
     margin-top: 0;
