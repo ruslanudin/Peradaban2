@@ -1845,6 +1845,57 @@ p.pp-counter-label {
     color: rgba(255, 255, 255, 0.78);
 }
 
+/* Prestasi: satu lencana capaian */
+.pp-ph-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    max-width: 340px;
+    padding: 0.85rem 1.25rem 0.85rem 0.85rem;
+    border: 1px solid rgba(226, 193, 114, 0.45);
+    border-radius: 18px;
+    background: rgba(6, 22, 51, 0.5);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.3s var(--pm-ease), border-color 0.3s var(--pm-ease);
+}
+
+.pp-ph-badge:hover {
+    background: rgba(6, 22, 51, 0.7);
+    border-color: var(--gold-light);
+}
+
+.pp-ph-badge-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--pm-gold-grad, var(--gold));
+    color: var(--navy-dark);
+    font-size: 1.2rem;
+}
+
+.pp-ph-badge-text strong {
+    display: block;
+    color: var(--gold-light);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.pp-ph-badge-text span {
+    display: block;
+    margin-top: 0.2rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
 @media (max-width: 768px) {
     .pp-page-header.pp-page-header--v2 {
         min-height: 0;
@@ -1873,7 +1924,8 @@ p.pp-counter-label {
         font-size: 1rem;
     }
 
-    .pp-ph-faces {
+    .pp-ph-faces,
+    .pp-ph-badge {
         align-self: start;
         justify-self: start;
     }
