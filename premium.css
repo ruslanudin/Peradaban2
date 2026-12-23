@@ -1255,6 +1255,188 @@ p.pp-counter-label {
     .pm-scholarship { margin-bottom: 1.5rem; }
 }
 
+/* ---------- Daftar Prestasi (halaman Prestasi) ---------- */
+.pm-medal {
+    display: inline-block;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 0 0 2px #fff, 0 0 0 3px rgba(11, 35, 80, 0.08);
+}
+.pm-medal--emas { background: linear-gradient(145deg, #f0d27a, #c9a03d 60%, #a9822a); }
+.pm-medal--perak { background: linear-gradient(145deg, #eef1f5, #b4bcc8 60%, #8e97a5); }
+.pm-medal--perunggu { background: linear-gradient(145deg, #e2a878, #b8743f 60%, #8f5a30); }
+
+.pm-medal-tally {
+    list-style: none;
+    margin: 0 auto 2.5rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+.pm-medal-tally li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.6rem 1.15rem;
+    background: #fff;
+    border: var(--pm-border);
+    border-radius: 999px;
+    box-shadow: var(--pm-shadow);
+    color: var(--dark-gray);
+    font-size: 0.95rem;
+}
+.pm-medal-tally strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1;
+}
+
+.pm-list-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 1080px;
+    margin: 0 auto 1.25rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+.pm-list-heading i { color: var(--gold-dark); }
+
+.pm-olympiad-grid {
+    max-width: 1080px;
+    margin: 0 auto 3rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+}
+.pm-olympiad {
+    background: #fff;
+    border: var(--pm-border);
+    border-radius: var(--pm-radius);
+    box-shadow: var(--pm-shadow);
+    overflow: hidden;
+}
+.pm-olympiad-head {
+    padding: 1.1rem 1.35rem 1rem;
+    background: linear-gradient(160deg, #10306b, #0b2350);
+    border-bottom: 3px solid var(--gold);
+}
+.pm-olympiad-title {
+    margin: 0 0 0.2rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.35;
+}
+.pm-olympiad-meta {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #e3c06a;
+}
+.pm-olympiad-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem 1.35rem 0.6rem;
+}
+.pm-olympiad-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(11, 35, 80, 0.07);
+}
+.pm-olympiad-list li:last-child { border-bottom: 0; }
+.pm-ol-field {
+    flex: 1;
+    font-weight: 600;
+    color: var(--text);
+}
+.pm-ol-medal {
+    font-size: 0.85rem;
+    color: var(--dark-gray);
+}
+
+.pm-ach-list {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    counter-reset: pm-ach;
+}
+.pm-ach-list li {
+    counter-increment: pm-ach;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 1.15rem 1rem 3.3rem;
+    background: #fff;
+    border: var(--pm-border);
+    border-radius: 16px;
+    box-shadow: var(--pm-shadow);
+}
+.pm-ach-list li::before {
+    content: counter(pm-ach);
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ivory);
+    border: 1px solid rgba(201, 160, 61, 0.5);
+    color: var(--gold-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.pm-ach-item-title {
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+}
+.pm-ach-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+.pm-tag {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--light-gray);
+    color: var(--dark-gray);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.pm-tag--level {
+    background: rgba(11, 35, 80, 0.07);
+    color: var(--navy);
+}
+
+.pm-fa-note a {
+    color: var(--gold-text);
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .pm-olympiad-grid,
+    .pm-ach-list { grid-template-columns: 1fr; }
+    .pm-olympiad-grid { margin-bottom: 2.25rem; }
+}
+
 /* ---------- Halaman Pengajar ---------- */
 .pm-teacher-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; margin-left: auto; margin-right: auto; }
 
